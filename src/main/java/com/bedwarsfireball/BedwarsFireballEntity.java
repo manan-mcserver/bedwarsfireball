@@ -1,0 +1,55 @@
+package com.bedwarsfireball;
+
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+public class BedwarsFireballEntity extends LargeFireball {
+
+    // Yahan se launch tune karo
+    private static final double RADIUS = 4.0;
+    private static final double STRENGTH = 2.2;
+    private static final double UPWARD_BOOST = 0.6;
+
+    public BedwarsFireballEntity(Level level, LivingEntity owner, Vec3 movement, int power) {
+        super(level, owner, movement, power);
+    }
+
+    @Override
+    protected void onHit(HitResult hitResult) {
+        if (this.level() instanceof ServerLevel server) {
+            Vec3 center = hitResult.getLocation();
+
+            for (LivingEntity target : server.getEntitiesOfClass(
+                    LivingEntity.class, this.getBoundingBox().inflate(RADIUS))) {
+
+                Vec3 offset = target.position()
+                    .add(0, target.getBbHeight() / 2, 0)
+                    .subtract(center);
+                double dist = offset.length();
+                if (dist > RADIUS) continue;
+
+                double falloff = 1.0 - dist / RADIUS;
+                Vec3 dir = dist < 0.001 ? new Vec3(0, 1, 0) : offset.scale(1.0 / dist);
+                Vec3 push = dir.scale(STRENGTH * falloff).add(0, UPWARD_BOOST * falloff, 0);
+
+                target.setDeltaMovement(push);
+                target.hurtMarked = true;
+                target.resetFallDistance();
+            }
+
+            server.sendParticles(ParticleTypes.EXPLOSION_EMITTER,
+                center.x, center.y, center.z, 1, 0, 0, 0, 0);
+            server.playSound(null, center.x, center.y, center.z,
+                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.5f, 1.0f);
+
+            this.discard();
+        }
+    }
+}

@@ -5,7 +5,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -23,7 +22,7 @@ public class BedwarsFireballItem extends Item {
 
         if (!level.isClientSide()) {
             Vec3 look = player.getLookAngle();
-            LargeFireball fireball = new LargeFireball(level, player, look.scale(0.6), 2);
+            BedwarsFireballEntity fireball = new BedwarsFireballEntity(level, player, look.scale(0.6), 2);
             fireball.setPos(
                 player.getX() + look.x * 1.5,
                 player.getEyeY() - 0.2 + look.y * 1.5,
