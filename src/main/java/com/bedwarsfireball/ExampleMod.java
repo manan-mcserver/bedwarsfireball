@@ -17,6 +17,7 @@ public class ExampleMod implements ModInitializer {
     @Override
     public void onInitialize() {
         FireballCommand.register();
+        FireballCommand.register();
         ResourceKey<Item> key = ResourceKey.create(
             Registries.ITEM,
             Identifier.fromNamespaceAndPath(MOD_ID, "bedwars_fireball")
