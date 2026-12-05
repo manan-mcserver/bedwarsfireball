@@ -11,7 +11,7 @@
 		"homepage": "https://github.com/manan-mcserver/bedwarsfireball",
 		"sources": "https://github.com/manan-mcserver/bedwarsfireball"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/bedwarsfireball/icon.png",
 	"environment": "*",
 	"entrypoints": {
