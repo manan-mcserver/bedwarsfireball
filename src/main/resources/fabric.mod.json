@@ -3,13 +3,13 @@
 	"id": "bedwarsfireball",
 	"version": "${version}",
 	"name": "Bedwars Fireball",
-	"description": "Get Fireballs by using /give @s bedwarsfireball:bedwars_fireball",
+	"description": "Throw Bedwars-style fireballs that launch you across gaps without breaking any blocks. Get one with /fireball give <player> <count> or craft it: 3 Gunpowder + 1 Paper + 1 Coal (shapeless). Source: https://github.com/manan-mcserver/bedwarsfireball",
 	"authors": [
 		"Itz Steak"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/manan-mcserver/bedwarsfireball",
+		"sources": "https://github.com/manan-mcserver/bedwarsfireball"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/bedwarsfireball/icon.png",
