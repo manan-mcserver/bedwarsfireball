@@ -2,10 +2,10 @@
 	"schemaVersion": 1,
 	"id": "bedwarsfireball",
 	"version": "${version}",
-	"name": "Example Mod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "Bedwars Fireball",
+	"description": "Get Fireballs by using /give @s bedwarsfireball:bedwars_fireball",
 	"authors": [
-		"Me!"
+		"Itz Steak"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",

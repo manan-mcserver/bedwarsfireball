@@ -79,3 +79,7 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+base {
+    archivesName = "BedwarsFireball"
+}
