@@ -3,7 +3,7 @@
 	"id": "bedwarsfireball",
 	"version": "${version}",
 	"name": "Bedwars Fireball",
-	"description": "Throw Bedwars-style fireballs that launch you across gaps without breaking any blocks. Get one with /fireball give <player> <count> or craft it: 3 Gunpowder + 1 Paper + 1 Coal (shapeless). Source: https://github.com/manan-mcserver/bedwarsfireball",
+	"description": "Throw Bedwars-style fireballs that launch you across gaps without breaking any blocks. Get one with /fireball give <player> <count>",
 	"authors": [
 		"Itz Steak"
 	],

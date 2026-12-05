@@ -16,6 +16,7 @@ public class BedwarsFireballEntity extends LargeFireball {
     private static final double RADIUS = 4.0;
     private static final double STRENGTH = 1.95;
     private static final double UPWARD_BOOST = 0.6;
+    private static final double FORWARD_BOOST = 0.9;
 
     public BedwarsFireballEntity(Level level, LivingEntity owner, Vec3 movement, int power) {
         super(level, owner, movement, power);
@@ -25,6 +26,9 @@ public class BedwarsFireballEntity extends LargeFireball {
     protected void onHit(HitResult hitResult) {
         if (this.level() instanceof ServerLevel server) {
             Vec3 center = hitResult.getLocation();
+            Vec3 flight = this.getDeltaMovement();
+            Vec3 forward = new Vec3(flight.x, 0, flight.z);
+            forward = forward.lengthSqr() > 0.0001 ? forward.normalize() : Vec3.ZERO;
 
             for (LivingEntity target : server.getEntitiesOfClass(
                     LivingEntity.class, this.getBoundingBox().inflate(RADIUS))) {
@@ -37,7 +41,7 @@ public class BedwarsFireballEntity extends LargeFireball {
 
                 double falloff = 1.0 - dist / RADIUS;
                 Vec3 dir = dist < 0.001 ? new Vec3(0, 1, 0) : offset.scale(1.0 / dist);
-                Vec3 push = dir.scale(STRENGTH * falloff).add(0, UPWARD_BOOST * falloff, 0);
+                Vec3 push = dir.scale(STRENGTH * falloff).add(0, UPWARD_BOOST * falloff, 0).add(forward.scale(FORWARD_BOOST * falloff));
 
                 target.setDeltaMovement(push);
                 target.hurtMarked = true;
