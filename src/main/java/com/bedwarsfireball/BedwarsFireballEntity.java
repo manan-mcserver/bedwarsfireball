@@ -46,9 +46,9 @@ public class BedwarsFireballEntity extends LargeFireball {
 
             server.sendParticles(ParticleTypes.EXPLOSION_EMITTER,
                 center.x, center.y, center.z, 1, 0, 0, 0, 0);
-            server.playSound(null, center.x, center.y, center.z,
-                SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 4.0f, (float) (0.7 + (Math.random() - Math.random()) * 0.14));
 
+            server.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 4.0f, 0.8f);
+            server.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 3.0f, 0.9f);
             this.discard();
         }
     }
