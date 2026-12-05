@@ -14,7 +14,7 @@ public class BedwarsFireballEntity extends LargeFireball {
 
     // Yahan se launch tune karo
     private static final double RADIUS = 4.0;
-    private static final double STRENGTH = 2.2;
+    private static final double STRENGTH = 1.95;
     private static final double UPWARD_BOOST = 0.6;
 
     public BedwarsFireballEntity(Level level, LivingEntity owner, Vec3 movement, int power) {
@@ -47,7 +47,7 @@ public class BedwarsFireballEntity extends LargeFireball {
             server.sendParticles(ParticleTypes.EXPLOSION_EMITTER,
                 center.x, center.y, center.z, 1, 0, 0, 0, 0);
             server.playSound(null, center.x, center.y, center.z,
-                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.5f, 1.0f);
+                SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 4.0f, (float) (0.7 + (Math.random() - Math.random()) * 0.14));
 
             this.discard();
         }
